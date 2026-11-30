@@ -60,6 +60,7 @@ def extract_1D(self, variables,
         if w == 'mass': weights_dict[ivs] = self.m[mask]
         if w == 'volume': weights_dict[ivs] = (self.amr['ds']**3)[mask]
         if w == 'count' : weights_dict[ivs] = np.ones(mask.sum())
+        if w == 'midplane' : weights_dict[ivs] = (abs(self.cyl_z[mask]) / H_func(self.cyl_R[mask]))**-1
         if w == 'raw': continue            
 
     for i, ivs in enumerate(variables):
