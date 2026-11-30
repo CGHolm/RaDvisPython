@@ -181,6 +181,7 @@ def calc_disksize_postprocessing(self,
     filter_size = int(len(r_plot) * smooth_pct)
 
     ####__________________METHOD: DROP IN VELOCITY FROM 80% OF KEPLERIAN_______________#####
+    kep_vel = kep_vel.squeeze()
     ratio = vφ_1D[:,0] / (kep_vel )
     ratio_sigma = vφ_1D[:,1] / (kep_vel)
     orbitvel_ratio_mean = uniform_filter1d(ratio, size = filter_size)
