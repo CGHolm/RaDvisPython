@@ -3,13 +3,13 @@ import numpy as np
 from ..main import dataclass
 from ..path_config import config
 
-max_threads = multiprocessing.cpu_count()
+max_threads = len(os.sched_getaffinity(0))
 os.environ['OMP_NUM_THREADS'] = str(max_threads)
 # Now import Numba and configure the threads
-from numba import  set_num_threads 
+from numba import  set_num_threads
+from numba import config as _nb_config 
 # Set the number of threads before any parallel operation
-try: set_num_threads(max_threads)
-except: set_num_threads(8)
+set_num_threads(max(1, min(max_threads, _nb_config.NUMBA_NUM_THREADS)))
 
 sys.path.insert(0, config["user_osyris_path"])
 import osyris
@@ -53,7 +53,7 @@ def osyris2Dslab(self, variables,
     for i, ivs in enumerate(variables):
         w = weights[i]
         if w != None:
-            if w == 'mass': weights_dict[ivs] = self.m[mask]
+            if w == 'mass': weights_dict[ivs] = self.mhd['d'][mask] 
             if w == 'volume': weights_dict[ivs] = (self.amr['ds']**3)[mask]
         else: 
             weights_dict[ivs] = np.ones(mask.sum())
