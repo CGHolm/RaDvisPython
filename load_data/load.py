@@ -102,7 +102,7 @@ def load_DISPATCH(self,
             p.xyz = np.array(np.meshgrid(p.xi, p.yi, p.zi, indexing='ij'))
             
             nbors = [sn.patchid[i] for i in p.nbor_ids if i in sn.patchid]
-            children = [ n for n in nbors if n.level == p.level + 1]
+            children = [n for n in nbors if n.level == p.level + 1 and n.level <= self.lv_max]
             leafs = [n for n in children if ((n.position - p.position)**2).sum() < ((p.size)**2).sum()/12]
             if len(leafs) == 8: continue
             
